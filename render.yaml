@@ -1,0 +1,57 @@
+# Crop Wizards - Render Deployment Configuration
+
+# Render configuration file
+services:
+  - type: web
+    name: cropwizards-backend
+    env: docker
+    dockerfilePath: INFRASTRUCTURE/docker/Dockerfile.backend
+    envVars:
+      - key: PYTHONPATH
+        value: /app
+      - key: PYTHONUNBUFFERED
+        value: 1
+      - key: DEBUG
+        value: False
+      - key: LOG_LEVEL
+        value: INFO
+    healthCheckPath: /health
+    autoDeploy: true
+
+  - type: web
+    name: cropwizards-frontend
+    env: docker
+    dockerfilePath: INFRASTRUCTURE/docker/Dockerfile.frontend
+    envVars:
+      - key: API_BASE_URL
+        value: https://cropwizards-backend.onrender.com
+      - key: PYTHONPATH
+        value: /app
+    autoDeploy: true
+
+  - type: worker
+    name: cropwizards-worker
+    env: docker
+    dockerfilePath: INFRASTRUCTURE/docker/Dockerfile.worker
+    envVars:
+      - key: PYTHONPATH
+        value: /app
+    autoDeploy: true
+
+  - type: web
+    name: cropwizards-mlflow
+    env: docker
+    dockerfilePath: INFRASTRUCTURE/docker/Dockerfile.mlflow
+    envVars:
+      - key: MLFLOW_BACKEND_STORE_URI
+        value: postgresql://cropwizards:password@postgres:5432/cropwizards
+    autoDeploy: true
+
+databases:
+  - name: postgres
+    databaseName: cropwizards
+    user: cropwizards
+    plan: free
+
+  - name: redis
+    plan: free

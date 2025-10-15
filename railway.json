@@ -1,0 +1,51 @@
+# Crop Wizards - Railway Deployment Configuration
+
+# Railway configuration file
+[build]
+builder = "dockerfile"
+dockerfilePath = "INFRASTRUCTURE/docker/Dockerfile.backend"
+
+[deploy]
+startCommand = "uvicorn main:app --host 0.0.0.0 --port $PORT"
+healthcheckPath = "/health"
+healthcheckTimeout = 300
+restartPolicyType = "always"
+
+[env]
+PYTHONPATH = "/app"
+PYTHONUNBUFFERED = "1"
+DEBUG = "False"
+LOG_LEVEL = "INFO"
+
+# Services configuration
+[[services]]
+name = "cropwizards-backend"
+source = "."
+
+[[services]]
+name = "cropwizards-frontend"
+source = "."
+dockerfilePath = "INFRASTRUCTURE/docker/Dockerfile.frontend"
+
+[[services]]
+name = "cropwizards-worker"
+source = "."
+dockerfilePath = "INFRASTRUCTURE/docker/Dockerfile.worker"
+
+# Database service
+[[services]]
+name = "postgres"
+image = "postgres:15"
+environment = { POSTGRES_DB = "cropwizards", POSTGRES_USER = "cropwizards", POSTGRES_PASSWORD = "password" }
+
+# Redis service
+[[services]]
+name = "redis"
+image = "redis:7-alpine"
+
+# MLflow service
+[[services]]
+name = "mlflow"
+image = "python:3.11-slim"
+command = ["mlflow", "server", "--host", "0.0.0.0", "--port", "5000"]
+environment = { MLFLOW_BACKEND_STORE_URI = "postgresql://cropwizards:password@postgres:5432/cropwizards" }

@@ -1,0 +1,73 @@
+# Crop Wizards - Heroku Deployment Configuration
+
+# Procfile for Heroku
+web: uvicorn main:app --host 0.0.0.0 --port $PORT
+worker: celery -A tasks.celery_app worker --loglevel=info
+mlflow: mlflow server --host 0.0.0.0 --port $PORT
+
+# Heroku app.json for one-click deployment
+{
+  "name": "crop-wizards",
+  "description": "AI-Powered Farming Assistant for Polyhouse Farmers",
+  "repository": "https://github.com/your-org/crop-wizards",
+  "logo": "https://raw.githubusercontent.com/your-org/crop-wizards/main/assets/logo.svg",
+  "keywords": ["ai", "farming", "agriculture", "ml", "yolo", "fastapi", "gradio"],
+  "success_url": "/health",
+  "scripts": {
+    "dokku": {
+      "predeploy": "python -m pip install --upgrade pip && pip install -r BACKEND/requirements.txt"
+    }
+  },
+  "env": {
+    "PYTHONPATH": {
+      "description": "Python path for the application",
+      "value": "/app"
+    },
+    "PYTHONUNBUFFERED": {
+      "description": "Python unbuffered output",
+      "value": "1"
+    },
+    "DEBUG": {
+      "description": "Debug mode",
+      "value": "False"
+    },
+    "LOG_LEVEL": {
+      "description": "Logging level",
+      "value": "INFO"
+    },
+    "SECRET_KEY": {
+      "description": "Secret key for JWT tokens",
+      "generator": "secret"
+    },
+    "JWT_SECRET_KEY": {
+      "description": "JWT secret key",
+      "generator": "secret"
+    }
+  },
+  "formation": {
+    "web": {
+      "quantity": 1,
+      "size": "basic"
+    },
+    "worker": {
+      "quantity": 1,
+      "size": "basic"
+    }
+  },
+  "addons": [
+    {
+      "plan": "heroku-postgresql:mini",
+      "as": "DATABASE"
+    },
+    {
+      "plan": "heroku-redis:mini",
+      "as": "REDIS"
+    }
+  ],
+  "buildpacks": [
+    {
+      "url": "heroku/python"
+    }
+  ],
+  "stack": "heroku-22"
+}

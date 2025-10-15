@@ -1,0 +1,92 @@
+# Crop Wizards - Google Cloud Run Configuration
+
+# Cloud Run service configuration
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: cropwizards-backend
+  annotations:
+    run.googleapis.com/ingress: all
+spec:
+  template:
+    metadata:
+      annotations:
+        autoscaling.knative.dev/maxScale: "100"
+        run.googleapis.com/cpu-throttling: "false"
+    spec:
+      containers:
+      - image: gcr.io/PROJECT_ID/cropwizards-backend
+        ports:
+        - containerPort: 8080
+        env:
+        - name: PORT
+          value: "8080"
+        - name: PYTHONPATH
+          value: "/app"
+        - name: PYTHONUNBUFFERED
+          value: "1"
+        - name: DEBUG
+          value: "False"
+        - name: LOG_LEVEL
+          value: "INFO"
+        resources:
+          limits:
+            cpu: "2"
+            memory: "4Gi"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8080
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 5
+
+---
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: cropwizards-frontend
+spec:
+  template:
+    metadata:
+      annotations:
+        autoscaling.knative.dev/maxScale: "50"
+    spec:
+      containers:
+      - image: gcr.io/PROJECT_ID/cropwizards-frontend
+        ports:
+        - containerPort: 8080
+        env:
+        - name: PORT
+          value: "8080"
+        - name: API_BASE_URL
+          value: "https://cropwizards-backend-PROJECT_ID.a.run.app"
+        resources:
+          limits:
+            cpu: "1"
+            memory: "2Gi"
+
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: cropwizards-worker
+spec:
+  template:
+    spec:
+      containers:
+      - name: worker
+        image: gcr.io/PROJECT_ID/cropwizards-worker
+        env:
+        - name: PYTHONPATH
+          value: "/app"
+        resources:
+          limits:
+            cpu: "1"
+            memory: "2Gi"
+      restartPolicy: OnFailure

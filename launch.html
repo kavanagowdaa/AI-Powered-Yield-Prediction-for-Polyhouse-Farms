@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Wizards - AI-Powered Farming Assistant</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 600px;
+            margin: 20px;
+        }
+        
+        .logo {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+        
+        .launch-btn {
+            background: linear-gradient(45deg, #28a745, #20c997);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin: 10px;
+            transition: transform 0.3s ease;
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+        }
+        
+        .launch-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(40, 167, 69, 0.4);
+        }
+        
+        .features {
+            margin-top: 30px;
+            text-align: left;
+        }
+        
+        .feature {
+            display: flex;
+            align-items: center;
+            margin: 15px 0;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .feature-icon {
+            font-size: 1.5em;
+            margin-right: 15px;
+            width: 30px;
+        }
+        
+        .status {
+            background: #d4edda;
+            color: #155724;
+            padding: 10px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #28a745;
+        }
+        
+        .instructions {
+            background: #e3f2fd;
+            color: #1565c0;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #2196f3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">🌾</div>
+        <h1>Crop Wizards</h1>
+        <p class="subtitle">AI-Powered Farming Assistant</p>
+        
+        <div class="status">
+            ✅ <strong>Application is Running!</strong><br>
+            Your Crop Wizards demo is ready to use.
+        </div>
+        
+        <a href="http://localhost:7861" class="launch-btn" target="_blank">
+            🚀 Launch Crop Wizards
+        </a>
+        
+        <div class="instructions">
+            <strong>📱 How to Use:</strong><br>
+            1. Click the "Launch Crop Wizards" button above<br>
+            2. The app will open in a new tab<br>
+            3. Try the different features:<br>
+            &nbsp;&nbsp;• 🔍 Plant Analysis - Upload plant images<br>
+            &nbsp;&nbsp;• 📊 Yield Prediction - Predict crop yields<br>
+            &nbsp;&nbsp;• 📅 Harvest Prediction - Calculate harvest dates<br>
+            &nbsp;&nbsp;• 🌤️ Weather - Get weather information<br>
+            &nbsp;&nbsp;• 📊 Dashboard - View farm statistics<br>
+            &nbsp;&nbsp;• 📏 Measurement Tools - Calculate areas
+        </div>
+        
+        <div class="features">
+            <h3>🌟 Features Available:</h3>
+            <div class="feature">
+                <span class="feature-icon">🔍</span>
+                <span>AI Plant Analysis with Image Recognition</span>
+            </div>
+            <div class="feature">
+                <span class="feature-icon">📊</span>
+                <span>Yield Prediction with Weather Data</span>
+            </div>
+            <div class="feature">
+                <span class="feature-icon">📅</span>
+                <span>Harvest Date Prediction</span>
+            </div>
+            <div class="feature">
+                <span class="feature-icon">🌤️</span>
+                <span>Real-time Weather Information</span>
+            </div>
+            <div class="feature">
+                <span class="feature-icon">📊</span>
+                <span>Live Farm Dashboard</span>
+            </div>
+            <div class="feature">
+                <span class="feature-icon">📏</span>
+                <span>Measurement & Calculation Tools</span>
+            </div>
+        </div>
+        
+        <div style="margin-top: 30px; padding: 15px; background: #fff3cd; border-radius: 10px; border-left: 4px solid #ffc107;">
+            <strong>💡 Demo Mode:</strong><br>
+            This is a demonstration version with simulated AI responses. 
+            In production, it would connect to real ML models and APIs.
+        </div>
+        
+        <div style="margin-top: 20px; font-size: 0.9em; color: #666;">
+            <p>🌐 <strong>Local URL:</strong> <a href="http://localhost:7861" target="_blank">http://localhost:7861</a></p>
+            <p>📱 <strong>Mobile Friendly:</strong> Works on phones and tablets</p>
+            <p>🔄 <strong>Real-time:</strong> Live updates and interactions</p>
+        </div>
+    </div>
+    
+    <script>
+        // Auto-refresh status
+        setInterval(function() {
+            fetch('http://localhost:7861')
+                .then(response => {
+                    if (response.ok) {
+                        document.querySelector('.status').innerHTML = 
+                            '✅ <strong>Application is Running!</strong><br>Your Crop Wizards demo is ready to use.';
+                    }
+                })
+                .catch(error => {
+                    document.querySelector('.status').innerHTML = 
+                        '❌ <strong>Application Not Running</strong><br>Please start the demo app first.';
+                });
+        }, 5000);
+        
+        // Add click animation
+        document.querySelector('.launch-btn').addEventListener('click', function() {
+            this.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                this.style.transform = 'translateY(-2px)';
+            }, 150);
+        });
+    </script>
+</body>
+</html>
+
